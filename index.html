@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cash Recovery Audit — Marty</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #0066FF;
+    --blue-dark: #0047B3;
+    --blue-light: #E8F0FF;
+    --text: #0D1117;
+    --text-muted: #5A6478;
+    --border: #E2E8F0;
+    --white: #FFFFFF;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #F7F8FA;
+    color: var(--text);
+    font-size: 11pt;
+    line-height: 1.6;
+  }
+
+  /* ── Page Shell ── */
+  .page {
+    width: 8.5in;
+    min-height: 11in;
+    background: var(--white);
+    margin: 0 auto 32px;
+    padding: 0;
+    page-break-after: always;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+
+  /* ── Header / Brand Bar ── */
+  .page-header {
+    background: var(--blue);
+    padding: 28px 56px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--white);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .brand-icon svg { display: block; }
+
+  .brand-name {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.5px;
+  }
+
+  .doc-type {
+    font-size: 10px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ── Hero / Title Block ── */
+  .hero {
+    background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 100%);
+    padding: 48px 56px 44px;
+    color: var(--white);
+  }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.8px;
+    max-width: 540px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 span { color: #7EB5FF; }
+
+  .hero-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    max-width: 480px;
+    line-height: 1.7;
+  }
+
+  /* ── Stat Strip ── */
+  .stat-strip {
+    background: var(--text);
+    padding: 18px 56px;
+    display: flex;
+    gap: 0;
+    align-items: center;
+  }
+
+  .stat-item {
+    flex: 1;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    padding: 0 8px;
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-size: 22px;
+    font-weight: 800;
+    color: #7EB5FF;
+    letter-spacing: -0.5px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 9.5px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  /* ── Content Area ── */
+  .content {
+    padding: 40px 56px;
+  }
+
+  .section-eyebrow {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 6px;
+  }
+
+  .section-title {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .section-intro {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    max-width: 580px;
+    margin-bottom: 28px;
+    line-height: 1.75;
+  }
+
+  /* ── Leakage Grid ── */
+  .leakage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .leakage-card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .leakage-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--blue);
+    border-radius: 12px 0 0 12px;
+  }
+
+  .leakage-card.alt::before { background: #FF6B35; }
+  .leakage-card.alt2::before { background: #8B5CF6; }
+  .leakage-card.alt3::before { background: #059669; }
+
+  .card-num {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--blue);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    padding-left: 4px;
+  }
+
+  .leakage-card.alt .card-num { color: #FF6B35; }
+  .leakage-card.alt2 .card-num { color: #8B5CF6; }
+  .leakage-card.alt3 .card-num { color: #059669; }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    padding-left: 4px;
+    letter-spacing: -0.2px;
+  }
+
+  .card-desc {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    padding-left: 4px;
+  }
+
+  .card-stat {
+    display: inline-block;
+    margin-top: 10px;
+    padding-left: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--blue-light);
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-left: 4px;
+  }
+
+  /* ── Impact Box ── */
+  .impact-box {
+    background: var(--blue-light);
+    border: 1.5px solid #C2D9FF;
+    border-radius: 12px;
+    padding: 22px 26px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+
+  .impact-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--blue);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .impact-content h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: -0.3px;
+  }
+
+  .impact-content p {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .impact-content p strong { color: var(--text); }
+
+  /* ── Page Footer ── */
+  .page-footer {
+    border-top: 1.5px solid var(--border);
+    padding: 14px 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-brand {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--blue);
+  }
+
+  .footer-url {
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+
+  .page-num {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  /* ── Page 2: Solution ── */
+  .solution-header {
+    background: var(--text);
+    padding: 40px 56px 36px;
+    color: var(--white);
+  }
+
+  .solution-header .section-eyebrow {
+    color: #7EB5FF;
+  }
+
+  .solution-header h2 {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    margin-bottom: 10px;
+    line-height: 1.25;
+  }
+
+  .solution-header p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    max-width: 500px;
+    line-height: 1.75;
+  }
+
+  .morning-deposit-block {
+    background: linear-gradient(135deg, #001A4D 0%, #003399 100%);
+    margin: 0 56px;
+    border-radius: 14px;
+    padding: 28px 30px;
+    margin-top: -16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .morning-deposit-block::after {
+    content: '6:00 AM';
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 52px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.05);
+    letter-spacing: -2px;
+  }
+
+  .md-eyebrow {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #7EB5FF;
+    margin-bottom: 10px;
+  }
+
+  .md-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 14px;
+    letter-spacing: -0.4px;
+  }
+
+  .md-items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .md-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .md-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #7EB5FF;
+    flex-shrink: 0;
+  }
+
+  /* ── Proof Stats ── */
+  .proof-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 28px 56px 0;
+  }
+
+  .proof-card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+
+  .proof-card .num {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--blue);
+    letter-spacing: -1px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .proof-card .label {
+    font-size: 9.5px;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1.4;
+  }
+
+  /* ── How It Works ── */
+  .how-it-works {
+    padding: 28px 56px;
+  }
+
+  .steps {
+    display: flex;
+    gap: 0;
+    position: relative;
+    margin-top: 20px;
+  }
+
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 22px;
+    left: 22px;
+    right: 22px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue) 0%, var(--blue-light) 100%);
+    z-index: 0;
+  }
+
+  .step {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    padding: 0 8px;
+  }
+
+  .step-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    border: 3px solid var(--white);
+    box-shadow: 0 0 0 2px var(--blue);
+  }
+
+  .step-title {
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    letter-spacing: -0.2px;
+  }
+
+  .step-desc {
+    font-size: 9.5px;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  /* ── Guarantee Block ── */
+  .guarantee-block {
+    margin: 20px 56px 0;
+    background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+    border-radius: 14px;
+    padding: 24px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .guarantee-left h3 {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+
+  .guarantee-left p {
+    font-size: 11px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.65;
+    max-width: 380px;
+  }
+
+  .guarantee-cta {
+    flex-shrink: 0;
+    text-align: center;
+  }
+
+  .cta-badge {
+    background: var(--white);
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: 800;
+    padding: 14px 28px;
+    border-radius: 10px;
+    display: block;
+    letter-spacing: -0.3px;
+    text-decoration: none;
+    margin-bottom: 6px;
+  }
+
+  .cta-sub {
+    font-size: 9.5px;
+    color: rgba(255,255,255,0.65);
+    text-align: center;
+  }
+
+  /* ── Print Styles ── */
+  @media print {
+    body { background: var(--white); }
+    .page {
+      box-shadow: none;
+      margin: 0;
+      width: 100%;
+    }
+    @page {
+      size: letter;
+      margin: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════ PAGE 1 ═══════════════════════════════════════ -->
+<div class="page">
+
+  <!-- Brand Bar -->
+  <div class="page-header">
+    <div class="brand-logo">
+      <div class="brand-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="10" r="8" fill="#0066FF"/>
+          <path d="M7 10.5L9 12.5L13 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="brand-name">Marty</span>
+    </div>
+    <span class="doc-type">Whitepaper</span>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-eyebrow">Cash Recovery Audit · 2026</div>
+    <h1>The Cash Recovery Audit:<br/>Why Multi-Unit Restaurants Lose <span>$47K/Year</span> Without Knowing It</h1>
+    <p class="hero-sub">A data-backed breakdown of the four categories of silent cash leakage — and why autonomous recovery is the only permanent solution.</p>
+  </div>
+
+  <!-- Stat Strip -->
+  <div class="stat-strip">
+    <div class="stat-item">
+      <div class="stat-num">0.3–0.5%</div>
+      <div class="stat-label">of gross sales lost</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">$47K</div>
+      <div class="stat-label">avg annual leakage</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">$250K+</div>
+      <div class="stat-label">for $50M groups</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">18 hrs</div>
+      <div class="stat-label">before it's too late</div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+    <div class="section-eyebrow">The Problem</div>
+    <div class="section-title">Why Operators Bleed Cash Without a Trail</div>
+    <p class="section-intro">
+      Restaurants running $8M–$15M annually lose an average of <strong>$47,000 per year</strong> in cash that 
+      never shows up on any single report. It doesn't appear as fraud. It doesn't trigger alerts. 
+      It quietly compounds across four categories — and most operators don't discover it until the damage is done.
+    </p>
+
+    <!-- The 4 Categories -->
+    <div class="leakage-grid">
+      <div class="leakage-card">
+        <div class="card-num">01 · POS Discrepancies</div>
+        <div class="card-title">System-Level Mismatches</div>
+        <div class="card-desc">
+          Voids, refunds, and comps that process correctly in the POS but don't reconcile 
+          downstream. Menu price changes mid-shift create phantom variance. Most operators 
+          discover these discrepancies weeks after the fact — when intervention is impossible.
+        </div>
+        <span class="card-stat">Avg $12K–$18K/yr per location</span>
+      </div>
+
+      <div class="leakage-card alt">
+        <div class="card-num">02 · Timing Gaps</div>
+        <div class="card-title">The 18-Hour Window Problem</div>
+        <div class="card-desc">
+          Cash that closes at 11 PM on Friday doesn't reconcile until Monday morning review. 
+          By then, the window to act has closed. Weekend timing gaps account for the 
+          highest concentration of unrecovered variance across multi-unit groups.
+        </div>
+        <span class="card-stat" style="background:#FFF0E8; color:#FF6B35;">Critical: 72-hr exposure window</span>
+      </div>
+
+      <div class="leakage-card alt2">
+        <div class="card-num">03 · Drawer Variance</div>
+        <div class="card-title">Human Error at the Register</div>
+        <div class="card-desc">
+          Over/short patterns that look random are rarely random. Consistent $3–$8 
+          short variances per shift, multiplied across 10+ locations and 365 days, 
+          become $40K–$80K annual losses that never trigger a single alert threshold.
+        </div>
+        <span class="card-stat" style="background:#F3F0FF; color:#8B5CF6;">Avg $8K–$12K/yr undetected</span>
+      </div>
+
+      <div class="leakage-card alt3">
+        <div class="card-num">04 · Integration Failures</div>
+        <div class="card-title">Third-Party Sync Breaks</div>
+        <div class="card-desc">
+          Delivery platforms, payroll integrations, and payment processors all introduce 
+          reconciliation failure points. A single API timeout on a high-volume Saturday 
+          can create $2K–$5K in unmatched transactions that no one is watching for.
+        </div>
+        <span class="card-stat" style="background:#ECFDF5; color:#059669;">Fastest-growing leakage vector</span>
+      </div>
+    </div>
+
+    <!-- Impact Box -->
+    <div class="impact-box">
+      <div class="impact-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <path d="M11 2L13.5 8H20L14.5 12L16.5 18L11 14.5L5.5 18L7.5 12L2 8H8.5L11 2Z" fill="white"/>
+        </svg>
+      </div>
+      <div class="impact-content">
+        <h3>The Scale Problem: What This Looks Like at $50M ARR</h3>
+        <p>
+          For a restaurant group doing <strong>$50M in annual gross sales</strong>, a conservative 0.3% leakage rate 
+          equals <strong>$150,000 per year in unrecovered cash</strong>. At 0.5%, that's <strong>$250,000 — silently gone</strong>. 
+          No theft alert. No variance threshold triggered. Just erosion, compounding daily, 
+          across every location, across every shift — until someone decides to look.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer P1 -->
+  <div class="page-footer">
+    <span class="footer-brand">Marty — Autonomous Cash Recovery</span>
+    <span class="footer-url">usemarty.com</span>
+    <span class="page-num">Page 1 of 2</span>
+  </div>
+
+</div>
+
+
+<!-- ═══════════════════════════════════════ PAGE 2 ═══════════════════════════════════════ -->
+<div class="page">
+
+  <!-- Brand Bar -->
+  <div class="page-header">
+    <div class="brand-logo">
+      <div class="brand-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="10" r="8" fill="#0066FF"/>
+          <path d="M7 10.5L9 12.5L13 8" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="brand-name">Marty</span>
+    </div>
+    <span class="doc-type">Whitepaper</span>
+  </div>
+
+  <!-- Solution Header -->
+  <div class="solution-header">
+    <div class="section-eyebrow">The Solution</div>
+    <h2>Autonomous Cash Recovery:<br/>What "Fixed" Actually Looks Like</h2>
+    <p>Marty monitors every close, every shift, every location — and surfaces exact dollar variances before your team starts the next day. Not a dashboard. Not a report. An autonomous recovery system.</p>
+  </div>
+
+  <!-- Morning Deposit Block -->
+  <div class="morning-deposit-block" style="margin: 24px 56px 0;">
+    <div class="md-eyebrow">The Morning Deposit · Daily at 6:00 AM</div>
+    <div class="md-title">Your Daily Cash Reconciliation. Already Done.</div>
+    <div class="md-items">
+      <div class="md-item"><div class="md-dot"></div> Exact dollar variance by location — in your inbox before service starts</div>
+      <div class="md-item"><div class="md-dot"></div> POS mismatch alerts flagged with transaction-level detail</div>
+      <div class="md-item"><div class="md-dot"></div> Drawer over/short patterns identified before they compound</div>
+      <div class="md-item"><div class="md-dot"></div> Integration failures surfaced with root cause — not just a missing number</div>
+    </div>
+  </div>
+
+  <!-- Proof Stats -->
+  <div class="proof-grid">
+    <div class="proof-card">
+      <div class="num">$12M+</div>
+      <div class="label">Identified<br/>in recoverable cash</div>
+    </div>
+    <div class="proof-card">
+      <div class="num">3.2</div>
+      <div class="label">Day average<br/>payback period</div>
+    </div>
+    <div class="proof-card">
+      <div class="num">100%</div>
+      <div class="label">Find rate on<br/>flagged variances</div>
+    </div>
+    <div class="proof-card">
+      <div class="num">8x</div>
+      <div class="label">Guaranteed ROI<br/>or you don't pay</div>
+    </div>
+  </div>
+
+  <!-- How It Works -->
+  <div class="how-it-works">
+    <div class="section-eyebrow">How It Works</div>
+    <div class="section-title">Three Steps. Zero Manual Work.</div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-circle">1</div>
+        <div class="step-title">Connect</div>
+        <div class="step-desc">Marty integrates with your existing POS, payment processors, and delivery platforms in under 24 hours.</div>
+      </div>
+      <div class="step">
+        <div class="step-circle">2</div>
+        <div class="step-title">Monitor</div>
+        <div class="step-desc">Every close, every shift, every location — analyzed automatically against expected patterns.</div>
+      </div>
+      <div class="step">
+        <div class="step-circle">3</div>
+        <div class="step-title">Recover</div>
+        <div class="step-desc">The Morning Deposit arrives at 6 AM with exact variances, root cause, and action steps.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Guarantee + CTA -->
+  <div class="guarantee-block">
+    <div class="guarantee-left">
+      <h3>The 8x Guarantee</h3>
+      <p>
+        We identify at least 8x your subscription cost in recoverable cash within the first 90 days — 
+        or you pay nothing. This isn't a trial offer. It's how confident we are in what we find. 
+        The money is already there. We just show you where it went.
+      </p>
+    </div>
+    <div class="guarantee-cta">
+      <span class="cta-badge">usemarty.com</span>
+      <div class="cta-sub">Free audit · No commitment</div>
+    </div>
+  </div>
+
+  <!-- Footer P2 -->
+  <div class="page-footer">
+    <span class="footer-brand">Marty — Autonomous Cash Recovery</span>
+    <span class="footer-url">usemarty.com</span>
+    <span class="page-num">Page 2 of 2</span>
+  </div>
+
+</div>
+
+</body>
+</html>
